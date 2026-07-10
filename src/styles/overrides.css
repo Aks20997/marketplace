@@ -1,0 +1,486 @@
+/* ==========================================================================
+   LatPax overrides
+   - Utility classes that replace the reference's inline style="" attributes
+     (so the JSX carries no inline CSS).
+   - A CSS-driven page intro to stand in for the Webflow page-load runtime we
+     no longer bundle.
+   ========================================================================== */
+
+/* The reference hid .page-wrapper with inline opacity:0 and faded it in with a
+   Webflow IX2 page-load interaction. We reproduce that intro purely in CSS so
+   content is never left stuck invisible. */
+.page-wrapper {
+  animation: lp-page-in 0.6s ease both;
+}
+@keyframes lp-page-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* style="position:absolute;width:0;height:0" — the hidden SVG that hosts the
+   goo <filter> used by the blob buttons. */
+.u-goo-svg {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* style="display:none" — Webflow commerce/cart nodes that start hidden and are
+   toggled open by script. */
+.u-hidden {
+  display: none;
+}
+
+/* style="position:relative" */
+.u-relative {
+  position: relative;
+}
+
+/* style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0" —
+   full-bleed overlay hit areas that fade in on interaction. */
+.u-abs-fill-0 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+/* style="padding-top:56.27659574468085%" — 16:9-ish responsive video box. */
+.u-video-aspect {
+  padding-top: 56.27659574468085%;
+}
+
+/* style="mask-type:luminance" */
+.u-mask-luminance {
+  mask-type: luminance;
+}
+
+/* style="background-image:-webkit-named-image(apple-pay-logo-white);..." */
+.u-apple-pay-logo {
+  background-image: -webkit-named-image(apple-pay-logo-white);
+  background-size: 100% 50%;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+}
+
+/* ==========================================================================
+   Six-pack accent colours
+   Each pack carries a colour drawn from the template's bold, red-led palette.
+   Add `pack-accent pack-accent--<color>` to a wrapper and its descendants can
+   read `var(--pack-accent)` via the helper classes below.
+   ========================================================================== */
+.pack-accent--red {
+  --pack-accent: #f5333b;
+}
+.pack-accent--yellow {
+  --pack-accent: #f5c518;
+}
+.pack-accent--blue {
+  --pack-accent: #2e8bff;
+}
+.pack-accent--purple {
+  --pack-accent: #b23cf0;
+}
+.pack-accent--orange {
+  --pack-accent: #ff6a2b;
+}
+.pack-accent--green {
+  --pack-accent: #22c55e;
+}
+
+/* A pack card: reuses the template's rounded-card look, tinted per pack. */
+.pack-card {
+  --pack-accent: #f5333b;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-radius: 1.75rem;
+  background: #fff;
+  border: 3px solid var(--pack-accent);
+  box-shadow: 0 1.25rem 2.5rem -1.5rem var(--pack-accent);
+  text-decoration: none;
+  color: inherit;
+  transition:
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.35s ease;
+  overflow: hidden;
+}
+.pack-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    120% 90% at 50% -10%,
+    color-mix(in srgb, var(--pack-accent) 22%, transparent),
+    transparent 60%
+  );
+  pointer-events: none;
+}
+.pack-card:hover {
+  transform: translateY(-8px) rotate(-1deg);
+  box-shadow: 0 2rem 3rem -1.25rem var(--pack-accent);
+}
+.pack-card__media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+}
+.pack-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 1rem 1.5rem rgba(0, 0, 0, 0.35));
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.pack-card:hover .pack-card__media img {
+  transform: translateY(-6px) scale(1.04);
+}
+.pack-card__tag {
+  align-self: flex-start;
+  padding: 0.3em 0.9em;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background: var(--pack-accent);
+}
+.pack-card__title {
+  font-family: 'Bombi Din', Arial, sans-serif;
+  font-size: 1.6rem;
+  line-height: 1;
+  margin: 0;
+  color: #08060d;
+}
+.pack-card__blurb {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: #6b6375;
+}
+.pack-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}
+.pack-card__price {
+  font-family: 'Bombi Din', Arial, sans-serif;
+  font-size: 1.4rem;
+  color: var(--pack-accent);
+}
+
+/* Accent helpers usable anywhere inside a `pack-accent--*` scope. */
+.accent-text {
+  color: var(--pack-accent);
+}
+.accent-bg {
+  background-color: var(--pack-accent);
+}
+.accent-border {
+  border-color: var(--pack-accent);
+}
+
+/* Index hero: a LatPax preview image filling the old video embed box. */
+.index-hero-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+/* Footer wordmark: a LatPax text logo replacing the baked "SNAXX" SVG. */
+.footer-wordmark-text {
+  display: block;
+  font-family: 'Bombi Din', Arial, sans-serif;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  font-size: clamp(6rem, 18vw, 22rem);
+  text-align: center;
+  transform: rotate(-3deg) translateX(-4%);
+  margin-top: -3rem;
+  margin-bottom: 2rem;
+}
+.footer-logo-link-block {
+  text-decoration: none;
+}
+
+/* The nav wordmark is now a react-router <Link>; keep the template's red
+   Bombi Din styling instead of the browser's default link colour. */
+.nav-block.middle a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The index hero H1 is white in the template (designed for a coloured hero).
+   On LatPax's white hero it needs the brand red so "Open a pack." reads. */
+.h1-heading.index {
+  color: var(--red);
+}
+
+/* The PDP "What's Inside" toggle is an <a>; keep the template's text colour
+   instead of the browser's default link blue. */
+.pdp-nutrition-popup-toggle,
+.pdp-nutrition-popup-toggle .paragraph {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Simple responsive grid for pack collections. */
+.pack-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+@media (max-width: 991px) {
+  .pack-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .pack-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Text contrast on the Shop All and Product pages.
+   Keep these scoped to `.page-shop-all` / `.page-product`. The template's
+   default text colour is `body { color: var(--red) }` and `.section.red` flips
+   it to white; a global near-black rule here turns every red-on-white and
+   white-on-red heading elsewhere on the site into unreadable black. */
+.page-shop-all .h1-heading.shop-all,
+.page-shop-all .h2-heading.shop-all,
+.page-shop-all .h2-heading.large,
+.page-shop-all .h2-heading.small,
+.page-shop-all .h3-heading,
+.page-shop-all .h3-heading-main,
+.page-shop-all .h2-heading.two-column,
+.page-product .h1-heading.pdp-hero,
+.page-product .h2-heading.large,
+.page-product .h2-heading.small,
+.page-product .h3-heading,
+.page-product .h3-heading-main,
+.page-product .benefit-title-pdp,
+.page-product .call-out-title,
+.page-product .h2-heading.two-column {
+  color: #08060d !important;
+}
+
+.page-shop-all .text-box.shop-all-hero-sub .paragraph,
+.page-shop-all .small-paragraph,
+.page-product .pdp-description .paragraph,
+.page-product .pdp-hero-right-block-content .paragraph,
+.page-product .variety-pack-icon-title,
+.page-product .small-paragraph,
+.page-product .ingredients-write-up p {
+  color: #6b6375 !important;
+}
+
+/* Mega menu dropdown fixes */
+.flavor-title-nav {
+  color: #08060d !important;
+  font-family: 'Bombi Din', Arial, sans-serif !important;
+  font-size: 1.25rem !important;
+  text-align: center;
+  margin-top: 0.5rem;
+  order: 2; /* Put text below the image */
+}
+
+.flavor-image-wrapper {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  padding: 10px;
+}
+
+.chip-flavor-inner-wrapper {
+  width: 100% !important;
+  height: 140px !important;
+  min-height: 140px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  order: 1; /* Put image above text */
+  flex-shrink: 0;
+}
+
+.chip-flavor-inner-wrapper img {
+  width: auto !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+}
+
+/* Layout sizes for pack images on the Shop All / Product pages. Scoped for the
+   same reason as the colour rules above — the `max-height` shrank the home
+   page's product wheel. */
+.page-shop-all .product-image-wrapper-main,
+.page-product .product-image-wrapper-main,
+.image-wrapper.product-box,
+.image-wrapper.main-product-image {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.page-shop-all .product-image-wrapper-main img,
+.page-product .product-image-wrapper-main img,
+.image-wrapper.product-box img,
+.image-wrapper.main-product-image img {
+  object-fit: contain !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 500px !important;
+}
+
+.product-box-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.product-box-bottom-container {
+  margin-top: auto;
+}
+
+/* Fix mega menu container getting truncated */
+.nav-product-card {
+  margin-bottom: 0 !important;
+}
+
+/* Product Page overrides as requested */
+.product-page-hero-bottom-content .paragraph,
+.product-page-hero-bottom-content .price-text-block,
+.product-page-hero-bottom-content .pdp-nutrition-popup-toggle .paragraph {
+  color: #ff0000 !important;
+}
+
+/* Fix Add to Cart button and Quantity input visibility */
+.add-to-cart-button-main.product-page {
+  background-color: #ff0000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ff0000 !important;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.add-to-cart-button-main.product-page:hover {
+  background-color: #cc0000 !important;
+  border-color: #cc0000 !important;
+}
+
+.quantity-wrapper .quantity-number {
+  border: 2px solid #ff0000 !important;
+  background-color: #ffffff !important;
+  color: #08060d !important;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ==========================================================================
+   Home page (.page-home)
+   The template's home page was art-directed around wide lifestyle photography
+   and portrait chip bags. Our pack renders are square PNGs with the pack
+   occupying roughly the middle 48% x 66% of the canvas, so every slot that the
+   template sized from the image's intrinsic ratio needs re-fitting to land on
+   the reference layout.
+   ========================================================================== */
+
+/* Product wheel: restore the reference's 400x475 slide box and scale the pack
+   up out of its transparent margin so it fills the frame like a chip bag. */
+.page-home .product-image-wrapper-main.product-image {
+  aspect-ratio: 400 / 475;
+}
+.page-home .product-image-wrapper-main.product-image .content-image {
+  object-fit: contain;
+  transform: scale(1.5);
+}
+
+/* Intro graphic: the template dropped a wide 668x245 benefits GIF here. The
+   pack showcase render is taller, so trim the container's bottom padding to
+   keep the section close to the reference's height. */
+.page-home .image-wrapper.gif-intro {
+  max-width: 48rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+.page-home .intro-gif-image {
+  height: auto;
+}
+.page-home .container.home-intro {
+  padding-bottom: 2rem;
+}
+
+/* The two packs closing the red intro section stand in for the template's
+   full-bleed hand photos: bottom-aligned, bleeding past the container edges
+   and slightly into the wave below. */
+.page-home .content-wrapper.hand-with-bag {
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.page-home .content-block.hand-with-bag._01 {
+  margin-top: 0;
+}
+.page-home .content-block.hand-with-bag .content-image {
+  min-width: 0;
+  width: auto;
+  max-width: none;
+  height: 38rem;
+  object-fit: contain;
+  display: block;
+  margin-left: -8rem;
+  margin-bottom: -4rem;
+  /* The pack floats inside a square canvas with ~180px of transparent space
+     below it. Nudge it down (visually only) so the render — not the canvas —
+     meets the section's bottom edge; `.section.red.overflow-hidden` clips it. */
+  transform: translateY(7rem);
+}
+.page-home .content-block.hand-with-bag._02 .content-image {
+  margin-left: auto;
+  margin-right: -8rem;
+}
+
+/* The variety-pack shipping box render is a wide pattern, not a cut-out. */
+.page-home .content-image._100-full.variety-box {
+  border-radius: 15px;
+}
+
+/* Review cards and Instagram tiles hold pack cut-outs where the template held
+   edge-to-edge photos. Tint the tile with the pack's accent and letterbox the
+   render instead of cropping into it. */
+.page-home .image-wrapper.review-image,
+.page-home .social-image-wrap.instapost {
+  background-color: color-mix(in srgb, var(--pack-accent, red) 12%, #fff);
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  overflow: hidden;
+}
+.page-home .image-wrapper.review-image .content-image.absolute-cover-main,
+.page-home .social-image-wrap.instapost .content-image.absolute-cover {
+  object-fit: contain;
+  position: relative;
+  inset: auto;
+  transform: scale(1.6);
+}
+/* The review tile is landscape (462x320); a 1.6x portrait pack would lose its
+   top and bottom, so it gets a gentler scale than the square Instagram tile. */
+.page-home .image-wrapper.review-image .content-image.absolute-cover-main {
+  transform: scale(1.3);
+}
